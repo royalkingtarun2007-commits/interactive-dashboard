@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>Dash<span>Board</span></h2>
+      <nav>
+        <ul>
+          <li class="active">Overview</li>
+          <li>Analytics</li>
+          <li>Reports</li>
+          <li>Settings</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h1>Overview</h1>
+        <button id="theme-toggle">🌙</button>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <h3>Users</h3>
+          <p>1,240</p>
+        </div>
+        <div class="card">
+          <h3>Sales</h3>
+          <p>$3,560</p>
+        </div>
+        <div class="card">
+          <h3>Visits</h3>
+          <p>9,820</p>
+        </div>
+      </section>
+
+      <section class="chart-section">
+        <canvas id="myChart"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
