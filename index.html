@@ -4,13 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Interactive Dashboard</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body>
   <div class="container">
+
     <aside class="sidebar">
-      <h2>Dash<span>Board</span></h2>
+      <div class="sidebar-header">
+        <h2>Dash<span>Board</span></h2>
+        <button id="collapse-btn">☰</button>
+      </div>
       <nav>
         <ul>
           <li class="active">Overview</li>
@@ -27,27 +32,48 @@
         <button id="theme-toggle">🌙</button>
       </header>
 
-      <section class="cards">
-        <div class="card">
+      <section class="cards" data-aos="fade-up">
+        <div class="card" data-aos="zoom-in" data-aos-delay="100">
           <h3>Users</h3>
           <p>1,240</p>
         </div>
-        <div class="card">
+        <div class="card" data-aos="zoom-in" data-aos-delay="200">
           <h3>Sales</h3>
           <p>$3,560</p>
         </div>
-        <div class="card">
+        <div class="card" data-aos="zoom-in" data-aos-delay="300">
           <h3>Visits</h3>
           <p>9,820</p>
         </div>
       </section>
 
       <section class="chart-section">
+        <h2>Visitors Trend</h2>
         <canvas id="myChart"></canvas>
       </section>
+
+      <section class="chart-section">
+        <h2>Sales Breakdown</h2>
+        <canvas id="pieChart"></canvas>
+      </section>
+
+      <section class="chart-section">
+        <h2>Revenue per Day</h2>
+        <canvas id="barChart"></canvas>
+      </section>
+
+      <section class="users-section" data-aos="fade-up">
+        <h2>Active Users</h2>
+        <div id="user-list" class="user-list"></div>
+      </section>
+
     </main>
   </div>
 
-  <script src="js/main.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+  <script src="main.js"></script>
 </body>
 </html>

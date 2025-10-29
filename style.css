@@ -1,35 +1,53 @@
 :root {
   --bg-color: #f5f7fa;
-  --text-color: #333;
-  --card-bg: #fff;
+  --text-color: #1f2937;
+  --card-bg: #ffffff;
+  --sidebar-bg: #ffffff;
   --accent: #3b82f6;
+  --border-color: #e5e7eb;
 }
 
-.dark {
+body.dark {
   --bg-color: #1e293b;
   --text-color: #e2e8f0;
   --card-bg: #334155;
+  --sidebar-bg: #1e293b;
+  --border-color: #475569;
   --accent: #60a5fa;
 }
 
-body {
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
   font-family: "Poppins", sans-serif;
+}
+
+body {
   background: var(--bg-color);
   color: var(--text-color);
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .container {
   display: flex;
   min-height: 100vh;
+  overflow: hidden;
 }
 
 .sidebar {
   width: 250px;
-  background: var(--card-bg);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
   padding: 2rem 1rem;
-  border-right: 1px solid #ddd;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
 }
 
 .sidebar h2 {
@@ -37,36 +55,84 @@ body {
   color: var(--accent);
 }
 
-.sidebar ul {
-  list-style: none;
-  padding: 0;
+.sidebar h2 span {
+  color: var(--text-color);
 }
 
-.sidebar li {
+.sidebar nav ul {
+  list-style: none;
+}
+
+.sidebar nav li {
   margin: 1rem 0;
   cursor: pointer;
   font-weight: 500;
+  transition: color 0.3s ease;
 }
 
-.sidebar li.active {
+.sidebar nav li:hover,
+.sidebar nav li.active {
   color: var(--accent);
 }
 
-.main-content {
-  flex: 1;
-  padding: 2rem;
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.sidebar.collapsed h2,
+.sidebar.collapsed ul li {
+  display: none;
+}
+
+#collapse-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: transform 0.2s ease;
+}
+
+#collapse-btn:hover {
+  transform: scale(1.1);
 }
 
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.topbar h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: transform 0.3s ease;
+}
+
+#theme-toggle:hover {
+  transform: rotate(20deg);
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
 }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
   margin-top: 2rem;
 }
 
@@ -75,7 +141,7 @@ body {
   border-radius: 1rem;
   padding: 1.5rem;
   box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, background 0.3s ease;
 }
 
 .card:hover {
@@ -87,4 +153,96 @@ body {
   background: var(--card-bg);
   padding: 2rem;
   border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: background 0.3s ease;
+}
+
+.chart-section h2 {
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.users-section {
+  margin-top: 3rem;
+}
+
+.user-list {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.user-card {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  text-align: center;
+  width: 180px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-5px);
+}
+
+.user-card img {
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  margin-bottom: 0.5rem;
+}
+
+.user-card p {
+  font-size: 0.9rem;
+  margin: 0.2rem 0;
+  word-break: break-word;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    z-index: 10;
+    height: 100%;
+    left: -250px;
+  }
+
+  .sidebar.active {
+    left: 0;
+  }
+
+  .main-content {
+    padding: 1.5rem;
+  }
+
+  #collapse-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .user-list {
+    justify-content: center;
+  }
+
+  .user-card {
+    width: 100%;
+    max-width: 250px;
+  }
+}
+
+[data-aos] {
+  opacity: 0;
+  transition-property: transform, opacity;
+}
+
+[data-aos].aos-animate {
+  opacity: 1;
 }
