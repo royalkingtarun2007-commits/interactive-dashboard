@@ -108,4 +108,23 @@ fetchUsers();
 window.addEventListener('load', () => {
   if (window.AOS) AOS.refresh();
 });
+// ===== Sidebar Navigation (Show Different Sections) =====
+const navItems = document.querySelectorAll('.sidebar nav li');
+const sections = document.querySelectorAll('main section');
+
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    // remove "active" class from all
+    navItems.forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+
+    // hide all sections
+    sections.forEach(sec => sec.style.display = 'none');
+
+    // show section that matches clicked item
+    const sectionName = item.textContent.trim().toLowerCase();
+    const target = document.querySelector(`section[data-page="${sectionName}"]`);
+    if (target) target.style.display = 'block';
+  });
+});
 
